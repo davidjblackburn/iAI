@@ -1,8 +1,8 @@
-﻿# iAI
+# iAI
 
 **iAI** — AI utilities and Grok/xAI integration tools for PowerShell.
 
-This is a new module in the i* family (alongside [iUtils](../iUtils) and the deprecated [iCodeSign](../iCodeSign)).
+This is a new module in the `i*` family (alongside [iUtils](../iUtils) and the deprecated [iCodeSign](../iCodeSign)).
 
 ## Goals
 - Provide convenient cmdlets for working with AI models (starting with Grok)
@@ -13,7 +13,8 @@ This is a new module in the i* family (alongside [iUtils](../iUtils) and the dep
 Git project initialized. Module scaffolding and implementation to follow.
 
 ## Planned Structure
-`
+
+```
 iAI/
 ├── Modules/
 │   └── iAI/
@@ -24,27 +25,26 @@ iAI/
 ├── README.md
 ├── .gitignore
 └── CHANGELOG.md
-`
+```
 
 ## Usage (future)
 
-`powershell
+```powershell
 Import-Module iAI
 
 # Example (to be implemented)
 Get-GrokCompletion -Prompt "Explain quantum computing in one paragraph"
-`
+```
 
 ## Development
 
 To load during development:
 
-`powershell
+```powershell
 Import-Module .\Modules\iAI\iAI.psd1 -Force
-`
+```
 
 ## Contributing / Next Steps
 - Define public API surface
 - Implement core Grok client functions (building on the Grok/ helpers already in iUtils)
 - Add tests and documentation
-
