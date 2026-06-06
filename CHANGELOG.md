@@ -7,6 +7,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.2.0] - 2026-06-06
+
+### Added
+- Core chat and streaming support via `Invoke-GrokChat` (multi-turn conversations, reasoning, structured outputs, real-time streaming).
+- Agentic tool calling with `Invoke-GrokAgent`:
+  - Built-in tools (web_search, x_search, code_interpreter).
+  - Custom function calling with local handlers.
+  - Integrated RAG via collections.
+- Vision capabilities: `Invoke-GrokVision` and `-Image` parameter support in chat (local files auto-converted to base64 data URLs or public URLs).
+- Image generation: `New-GrokImage` (text-to-image, batch, aspect ratios, resolutions, base64/URL output, optional save to disk).
+- Video generation: `New-GrokVideo` (text-to-video, image-to-video, async with polling, duration/aspect/resolution controls, optional download).
+- RAG / Files & Collections:
+  - `New-GrokCollection`, `Get-GrokCollections`.
+  - `Add-GrokDocumentToCollection` (upload support for PDF, TXT, CSV, code, etc.).
+  - `Search-GrokCollection` (hybrid/semantic/keyword search).
+- Voice support:
+  - `ConvertTo-GrokSpeech` (TTS with expressive voices and speech tags).
+  - `ConvertFrom-GrokSpeech` (STT batch transcription, optional diarization).
+- Expanded module manifest description, tags, and metadata.
+- Comprehensive README update with features, examples, and updated structure diagram.
+- Additional tests skeleton and build improvements.
+
+### Changed
+- Bumped version to 0.2.0 to reflect significant new functionality.
+- Updated .gitignore with more common exclusions.
+
 ## [0.1.0] - 2026-06-06
 
 ### Added

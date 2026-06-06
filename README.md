@@ -10,11 +10,15 @@ This module is the dedicated home for AI-related tools in the `i*` family (along
 
 ## Features
 
-- Secure Grok (xAI) API key management using DPAPI (Windows)
-- Convenience helpers for building Authorization headers compatible with the OpenAI-style xAI API
-- Environment variable support (`GROK_API_KEY`)
-- Emphasis on security (warnings for plain-text keys, SecureString support)
-- Follows the same Public/Private module layout as iUtils
+- **Credential Management** — Secure storage of Grok API keys using DPAPI (Windows), environment variable support (`GROK_API_KEY`), and helpers for building Authorization headers.
+- **Core Chat + Streaming** — `Invoke-GrokChat` for multi-turn conversations, reasoning, structured outputs, and real-time streaming responses.
+- **Vision** — Image understanding via `Invoke-GrokVision` or the `-Image` parameter on `Invoke-GrokChat` (local files auto-converted to base64 or public URLs).
+- **Tool Calling & Agents** — `Invoke-GrokAgent` with built-in tools (web search, X search, code execution) and easy support for custom tools + full agentic loops.
+- **RAG / Collections** — Persistent document collections for retrieval-augmented generation (`New-GrokCollection`, `Add-GrokDocumentToCollection`, `Search-GrokCollection`).
+- **Image Generation** — `New-GrokImage` (text-to-image, batch, aspect ratio, resolution, base64/URL output, optional save).
+- **Video Generation** — `New-GrokVideo` (text-to-video, image-to-video, async with polling, optional download).
+- **Voice** — `ConvertTo-GrokSpeech` (TTS) and `ConvertFrom-GrokSpeech` (STT batch).
+- Emphasis on security, OpenAI-compatible patterns, and the same Public/Private layout as iUtils.
 
 ## Installation
 
@@ -42,24 +46,65 @@ Import-Module iAI
 # Store your Grok API key securely (recommended)
 Set-GrokAPIKey
 
-# Get a ready-to-use header hashtable
-$headers = Get-GrokAuthorizationHeader
+# Simple chat
+Invoke-GrokChat "Explain quantum computing in simple terms" -System "You are a helpful teacher."
 
-# Example API call
-$body = @{
-    model    = "grok-3"
-    messages = @(@{ role = "user"; content = "Hello from iAI!" })
-} | ConvertTo-Json -Depth 5
+# Streaming chat (live output)
+$result = Invoke-GrokChat "Write a short story about PowerShell" -Stream
+$result.Content
 
-$response = Invoke-RestMethod -Uri "https://api.x.ai/v1/chat/completions" `
-                              -Method Post `
-                              -Headers $headers `
-                              -Body $body
+# Vision
+Invoke-GrokVision -Image "C:\Users\Public\photo.jpg" -Prompt "Describe this image in detail."
 
-$response.choices[0].message.content
+# Agent with tools
+Invoke-GrokAgent -Prompt "What are the latest updates from xAI on X?" -Tools "x_search", "web_search"
+
+# RAG over a collection
+Invoke-GrokAgent -Prompt "Summarize our remote work policy" -CollectionIds "col_abc123"
+
+# Image generation
+New-GrokImage -Prompt "A cyberpunk samurai on a neon rooftop" -SaveTo "C:\Users\Public\Images"
+
+# Video generation
+New-GrokVideo -Prompt "A glowing rocket launching from Mars" -Duration 10 -SaveTo "C:\Users\Public\Videos"
+
+# Text to Speech
+ConvertTo-GrokSpeech -Text "Hello from the iAI module." -Voice "eve" -OutFile "C:\temp\greeting.mp3"
+
+# Speech to Text
+ConvertFrom-GrokSpeech -AudioFile "C:\temp\meeting.wav"
 ```
 
-See `Get-Help Set-GrokAPIKey -Full` and other function help for more details and the `-AsSecureString` parameter.
+See individual `Get-Help` pages for full parameter details (e.g., `Get-Help Invoke-GrokChat -Full`).
+
+## Key Cmdlets
+
+### Credential Management
+- `Set-GrokAPIKey` / `Get-GrokAPIKey` / `Remove-GrokAPIKey`
+- `Get-GrokAuthorizationHeader`
+
+### Chat & Multimodal
+- `Invoke-GrokChat` — Core chat with optional `-Stream`, `-Image` (vision), `-System`, `-AdditionalMessages`, `-Tools`, etc.
+
+### Agents & Tools
+- `Invoke-GrokAgent` — Full agent loop with built-in tools (`-Tools`), custom tools (`-CustomTools`), and RAG collections (`-CollectionIds`).
+
+### Vision
+- `Invoke-GrokVision` — Dedicated image analysis wrapper.
+
+### RAG / Collections
+- `New-GrokCollection`
+- `Get-GrokCollections`
+- `Add-GrokDocumentToCollection`
+- `Search-GrokCollection`
+
+### Media Generation
+- `New-GrokImage` — Text-to-image (and basic editing support)
+- `New-GrokVideo` — Text-to-video and image-to-video (async with polling)
+
+### Voice
+- `ConvertTo-GrokSpeech` — Text-to-Speech (TTS)
+- `ConvertFrom-GrokSpeech` — Speech-to-Text (STT batch)
 
 ## Module Structure
 
@@ -74,9 +119,19 @@ iAI/
 │       ├── iAI.psm1
 │       ├── Public/
 │       │   └── Grok/
+│       │       ├── ConvertFrom-GrokSpeech.ps1
+│       │       ├── ConvertTo-GrokSpeech.ps1
 │       │       ├── Get-GrokAPIKey.ps1
 │       │       ├── Get-GrokAuthorizationHeader.ps1
+│       │       ├── Get-GrokCollections.ps1
+│       │       ├── Invoke-GrokAgent.ps1
+│       │       ├── Invoke-GrokChat.ps1
+│       │       ├── Invoke-GrokVision.ps1
+│       │       ├── New-GrokCollection.ps1
+│       │       ├── New-GrokImage.ps1
+│       │       ├── New-GrokVideo.ps1
 │       │       ├── Remove-GrokAPIKey.ps1
+│       │       ├── Search-GrokCollection.ps1
 │       │       └── Set-GrokAPIKey.ps1
 │       ├── Private/
 │       └── en-US/
@@ -111,10 +166,11 @@ Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) and th
 
 ## Roadmap
 
-- Additional Grok / xAI helpers (chat completions, tool calling, streaming support)
-- Support for other AI providers
-- Configuration and profile management
-- Expanded test coverage
+- Voice Agent (real-time WebSocket) helpers
+- Expanded tool ecosystems and agent memory
+- More RAG utilities (chunking helpers, hybrid search options)
+- Structured outputs and reasoning trace helpers
+- Expanded test coverage and examples
 - Publishing to the PowerShell Gallery
 
 ## License
@@ -125,3 +181,4 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 - Functions originally developed as part of [iUtils](https://github.com/davidjblackburn/iUtils) and moved here for better focus.
 - Inspired by secure credential handling patterns from the PowerShell community.
+- Built on the excellent xAI Grok API documentation and capabilities.

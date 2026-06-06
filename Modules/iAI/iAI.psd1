@@ -7,7 +7,7 @@
 RootModule = 'iAI.psm1'
 
 # Version number of the module.
-ModuleVersion = '0.1.0'
+ModuleVersion = '0.2.0'
 
 # ID used to uniquely identify this module
 GUID = '01898b31-05c4-407c-a28c-4eee652ba856'
@@ -22,7 +22,7 @@ CompanyName = 'Blackburn'
 Copyright = '(c) 2026 dblackburn. All rights reserved.'
 
 # Description of the functionality provided by this module
-Description = 'Grok (xAI) API key management, authorization helpers, and other AI utilities for PowerShell'
+Description = 'Grok (xAI) integration for PowerShell: chat, agents with tool calling, vision, image/video generation, RAG via collections, voice (TTS/STT), and secure credential management.'
 
 # Minimum version of the Windows PowerShell engine required by this module
 # PowerShellVersion = '5.1'
