@@ -8,6 +8,7 @@
 *.code-workspace
 *.suo
 *.user
+.idea/
 
 # OS generated
 .DS_Store
@@ -30,6 +31,7 @@ test-results/
 coverage/
 *.coverage
 *.testlog
+*.xml  # Pester / coverage reports (keep specific ones if needed)
 
 # Secrets and local configuration (do NOT commit)
 *secret*
@@ -39,6 +41,8 @@ api.key
 local.settings.json
 .env
 .env.*
+*.key
+*apikey*
 
 # Large binary / model artifacts (if any)
 *.bin

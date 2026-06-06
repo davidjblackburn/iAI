@@ -1,57 +1,73 @@
 # iAI
 
+[![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-blue.svg)](https://github.com/PowerShell/PowerShell)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![GitHub Actions](https://github.com/davidjblackburn/iAI/actions/workflows/ci.yml/badge.svg)](https://github.com/davidjblackburn/iAI/actions/workflows/ci.yml)
+
 **iAI** — Grok (xAI) and AI utilities for PowerShell.
 
-This module is the dedicated home for AI-related tools in the `i*` family (alongside [iUtils](../iUtils)).
+This module is the dedicated home for AI-related tools in the `i*` family (alongside [iUtils](https://github.com/davidjblackburn/iUtils)).
 
-## Status
-Active development. Currently focused on Grok/xAI API credential management.
+## Features
 
-## Installation (development)
+- Secure Grok (xAI) API key management using DPAPI (Windows)
+- Convenience helpers for building Authorization headers compatible with the OpenAI-style xAI API
+- Environment variable support (`GROK_API_KEY`)
+- Emphasis on security (warnings for plain-text keys, SecureString support)
+- Follows the same Public/Private module layout as iUtils
+
+## Installation
+
+### Development (from source)
 
 ```powershell
-# From the iAI root
+# Clone the repo
+git clone https://github.com/davidjblackburn/iAI.git
+cd iAI
+
+# Import the module
 Import-Module .\Modules\iAI\iAI.psd1 -Force
 ```
 
-Once published/installed in a standard module path:
+### From PowerShell Gallery (once published)
 
 ```powershell
+Install-Module -Name iAI -Scope CurrentUser
 Import-Module iAI
 ```
 
-## Included Functions
-
-All functions are exported from the `Public` folder.
-
-### Grok API Key Management (moved from iUtils)
-
-| Function                    | Purpose |
-|-----------------------------|---------|
-| `Set-GrokAPIKey`            | Securely store your xAI Grok API key (DPAPI protected) |
-| `Get-GrokAPIKey`            | Retrieve the key (prefers `$env:GROK_API_KEY`, falls back to encrypted file) |
-| `Get-GrokAuthorizationHeader` | Returns a ready-to-use `@{ Authorization = "Bearer ..."; 'Content-Type' = 'application/json' }` hashtable |
-| `Remove-GrokAPIKey`         | Delete the locally stored encrypted key file |
-
-**Storage location:** `$HOME\.iAI\GrokAPIKey.xml` (updated from the previous `.iUtils` location during the move).
-
-**Quick start:**
+## Quick Start
 
 ```powershell
-# Store your key (will prompt securely)
+# Store your Grok API key securely (recommended)
 Set-GrokAPIKey
 
-# Use it
+# Get a ready-to-use header hashtable
 $headers = Get-GrokAuthorizationHeader
-Invoke-RestMethod -Uri "https://api.x.ai/v1/chat/completions" -Headers $headers -Body $body
+
+# Example API call
+$body = @{
+    model    = "grok-3"
+    messages = @(@{ role = "user"; content = "Hello from iAI!" })
+} | ConvertTo-Json -Depth 5
+
+$response = Invoke-RestMethod -Uri "https://api.x.ai/v1/chat/completions" `
+                              -Method Post `
+                              -Headers $headers `
+                              -Body $body
+
+$response.choices[0].message.content
 ```
 
-See the individual function help (`Get-Help Set-GrokAPIKey -Full`) for more examples and `-AsSecureString` support.
+See `Get-Help Set-GrokAPIKey -Full` and other function help for more details and the `-AsSecureString` parameter.
 
 ## Module Structure
 
 ```
 iAI/
+├── .github/
+│   ├── workflows/ci.yml
+│   └── ISSUE_TEMPLATE/
 ├── Modules/
 │   └── iAI/
 │       ├── iAI.psd1
@@ -62,21 +78,50 @@ iAI/
 │       │       ├── Get-GrokAuthorizationHeader.ps1
 │       │       ├── Remove-GrokAPIKey.ps1
 │       │       └── Set-GrokAPIKey.ps1
-│       └── Private/
+│       ├── Private/
+│       └── en-US/
+├── Tests/
+│   └── iAI.Tests.ps1
+├── build.ps1
 ├── README.md
 ├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── CODE_OF_CONDUCT.md
+├── SECURITY.md
+├── LICENSE
 └── .gitignore
 ```
 
-## Next Steps / Roadmap
-- Additional Grok / xAI helpers (chat completions, tool calling, streaming, etc.)
+## Development
+
+```powershell
+# Run linting and tests
+.\build.ps1 -All
+
+# Or individually
+.\build.ps1 -Analyze
+.\build.ps1 -Test
+```
+
+The module follows the same development patterns as iUtils for consistency across the `i*` toolset.
+
+## Contributing
+
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md) before submitting a pull request.
+
+## Roadmap
+
+- Additional Grok / xAI helpers (chat completions, tool calling, streaming support)
 - Support for other AI providers
 - Configuration and profile management
-- Tests
+- Expanded test coverage
+- Publishing to the PowerShell Gallery
 
-## Development Notes
-- Follows the same Public/Private layout and auto-loading pattern as iUtils.
-- Private functions (when added) are for internal use only.
-- All Grok credential helpers emphasize secure handling (SecureString, warnings on plain text, DPAPI).
+## License
 
-Contributions and feedback welcome.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## Acknowledgments
+
+- Functions originally developed as part of [iUtils](https://github.com/davidjblackburn/iUtils) and moved here for better focus.
+- Inspired by secure credential handling patterns from the PowerShell community.

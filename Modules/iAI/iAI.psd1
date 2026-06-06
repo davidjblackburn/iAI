@@ -25,7 +25,7 @@ Copyright = '(c) 2026 dblackburn. All rights reserved.'
 Description = 'Grok (xAI) API key management, authorization helpers, and other AI utilities for PowerShell'
 
 # Minimum version of the Windows PowerShell engine required by this module
-# PowerShellVersion = ''
+# PowerShellVersion = '5.1'
 
 # Name of the Windows PowerShell host required by this module
 # PowerShellHostName = ''
@@ -81,19 +81,22 @@ PrivateData = @{
     PSData = @{
 
         # Tags applied to this module. These help with module discovery.
-        Tags = @('Grok', 'xAI', 'AI', 'API', 'Credentials', 'OpenAI')
+        Tags = @('Grok', 'xAI', 'AI', 'API', 'Credentials', 'OpenAI', 'PowerShell')
 
         # A URL to the license for this module.
-        # LicenseUri = ''
+        LicenseUri = 'https://github.com/davidjblackburn/iAI/blob/main/LICENSE'
 
         # A URL to the main website for this project.
-        # ProjectUri = ''
+        ProjectUri = 'https://github.com/davidjblackburn/iAI'
 
         # ReleaseNotes of this module
         ReleaseNotes = 'See CHANGELOG.md for full release notes.'
 
         # Prerelease string
-        # Prerelease = ''
+        # Prerelease = 'alpha'
+
+        # Icon URI
+        # IconUri = ''
 
     } # End of PSData hashtable
 
