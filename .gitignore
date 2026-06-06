@@ -1,0 +1,50 @@
+﻿# =========================
+# .gitignore for iAI (PowerShell + AI module)
+# =========================
+
+# IDE and editor
+.vscode/
+.vs/
+*.code-workspace
+*.suo
+*.user
+
+# OS generated
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Temporary / backup / logs
+*.bak
+*.tmp
+*~
+*.swp
+*.log
+*.old
+
+# Build / test / coverage artifacts
+bin/
+obj/
+test-results/
+coverage/
+*.coverage
+*.testlog
+
+# Secrets and local configuration (do NOT commit)
+*secret*
+*.secret
+GrokAPIKey.txt
+api.key
+local.settings.json
+.env
+.env.*
+
+# Large binary / model artifacts (if any)
+*.bin
+*.gguf
+*.safetensors
+models/
+
+# Other
+# (add module-specific exclusions here as the project grows)
